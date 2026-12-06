@@ -1,44 +1,53 @@
-import type { R } from '@/typings';
 import { request } from 'umi';
-import type { StorageDto, StorageQuery, StorageVo } from './typings';
+import type { R } from '@/typings';
+import { encryptByRsa } from '@/utils/Encrypt';
+import type { StorageDto, StorageId, StorageQuery, StorageStatus, StorageVo } from './typings';
 
-export async function queryStorages(body: Partial<StorageQuery>) {
+export async function queryStorages(params: StorageQuery) {
   return request<R<StorageVo[]>>('system/storage/list', {
     method: 'GET',
-    params: body,
+    params,
   });
+}
+
+function storagePayload({ secretKey, accessKey, endpoint, ...config }: StorageDto) {
+  if (config.type === 1) return config;
+  const credentials = { accessKey, endpoint };
+  if (!secretKey?.trim()) return { ...config, ...credentials };
+  const encrypted = encryptByRsa(secretKey);
+  if (!encrypted) throw new Error('密钥加密失败');
+  return { ...config, ...credentials, secretKey: encrypted };
 }
 
 export async function createStorage(body: StorageDto) {
-  return request<R<any>>('system/storage', {
+  return request<R<StorageId>>('system/storage', {
     method: 'POST',
-    data: body,
+    data: storagePayload(body),
   });
 }
 
-export async function updateStorage(body: StorageDto) {
-  return request<R<any>>(`system/storage/${body.id}`, {
+export async function updateStorage(id: StorageId, body: StorageDto) {
+  return request<R<void>>(`system/storage/${id}`, {
     method: 'PUT',
-    data: body,
+    data: storagePayload(body),
   });
 }
 
-/** 删除：`DELETE /system/storage` + `{ids}` */
-export async function deleteStorage(id: number | number[]) {
-  return request<R<any>>('system/storage', {
+export async function deleteStorage(id: StorageId | StorageId[]) {
+  return request<R<void>>('system/storage', {
     method: 'DELETE',
     data: { ids: Array.isArray(id) ? id : [id] },
   });
 }
 
-export async function setDefault(id: number) {
-  return request<R<any>>(`system/storage/${id}/default`, {
+export async function setDefault(id: StorageId) {
+  return request<R<void>>(`system/storage/${id}/default`, {
     method: 'PUT',
   });
 }
 
-export async function toggleStatus(id: number, status: 1 | 2) {
-  return request<R<any>>(`system/storage/${id}/status`, {
+export async function toggleStatus(id: StorageId, status: StorageStatus) {
+  return request<R<void>>(`system/storage/${id}/status`, {
     method: 'PUT',
     data: { status },
   });

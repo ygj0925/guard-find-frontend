@@ -1,36 +1,31 @@
-export interface StorageVo {
-  id: number;
-  name: string;
-  code: string;
-  type: number;
-  accessKey: string;
-  secretKey: string;
-  endpoint: string;
-  bucketName: string;
-  domain: string;
-  description: string;
-  isDefault: boolean;
-  status: number;
-  sort: number;
-  createTime: string;
-}
-
-export interface StorageDto {
-  id?: number;
-  name: string;
-  code: string;
-  type: number;
-  accessKey?: string;
-  secretKey?: string;
-  endpoint?: string;
-  bucketName?: string;
-  domain?: string;
-  description?: string;
-  sort?: number;
-}
+export type StorageId = string | number;
+export type StorageStatus = 1 | 2;
+export type StorageType = 1 | 2;
 
 export interface StorageQuery {
   name?: string;
-  type?: number;
-  status?: number;
+  type?: StorageType;
+  status?: StorageStatus;
+}
+
+export interface StorageDto {
+  name: string;
+  code: string;
+  type: StorageType;
+  accessKey?: string;
+  secretKey?: string;
+  endpoint?: string;
+  bucketName: string;
+  domain?: string;
+  recycleBinEnabled: boolean;
+  recycleBinPath?: string | null;
+  description?: string;
+  sort?: number;
+  status: StorageStatus;
+}
+
+export interface StorageVo extends Omit<StorageDto, 'secretKey'> {
+  id: StorageId;
+  isDefault: boolean;
+  createTime: string;
 }

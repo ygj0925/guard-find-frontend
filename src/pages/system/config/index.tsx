@@ -5,9 +5,9 @@ import {
   type ProColumns,
   ProTable,
 } from '@ant-design/pro-components';
-import { history, useIntl, useSearchParams } from '@umijs/max';
-import { Button, Space, Tabs } from 'antd';
-import React, { useRef, useState } from 'react';
+import { useIntl, useSearchParams } from '@umijs/max';
+import { Button, Empty, Space, Tabs } from 'antd';
+import React, { useRef } from 'react';
 import AccessControl from '@/components/AccessControl';
 import DialogHost, { useDialog } from '@/components/DialogHost';
 import { useAccess } from '@/hooks/useAccess';
@@ -15,6 +15,7 @@ import type { SysConfigQo, SysConfigVo } from '@/services/web/system';
 import { config } from '@/services/web/system';
 import { getOptionPermission } from '@/utils/optionAccess';
 import { getTableScrollX } from '@/utils/tableLayout';
+import { StorageManager } from '../storage';
 import ClientConfig from './components/ClientConfig';
 import ConfigForm from './components/ConfigForm';
 import LoginConfig from './components/LoginConfig';
@@ -25,8 +26,7 @@ import SiteConfig from './components/SiteConfig';
 const ConfigPage: React.FC = () => {
   const actionRef = useRef<ActionType>(null);
   // 深链 /system/config?tab=xxx 直达对应 tab(sys_menu 隐藏菜单/浏览器刷新场景)
-  const [searchParams] = useSearchParams();
-  const [activeTab, setActiveTab] = useState<string>();
+  const [searchParams, setSearchParams] = useSearchParams();
   const intl = useIntl();
   const { hasPermission, hasAnyPermission } = useAccess();
   const formDialog = useDialog<SysConfigVo | null>();
@@ -163,7 +163,12 @@ const ConfigPage: React.FC = () => {
       children: <LoginConfig />,
       allowed: hasPermission('system:loginConfig:get'),
     },
-    // 存储配置/短信配置的管理页在独立路由 /system/storage、/system/sms-config。
+    {
+      key: 'storage',
+      label: '存储配置',
+      children: <StorageManager />,
+      allowed: hasPermission('system:storage:list'),
+    },
     // 客户端配置对接后端 /system/client(CRUD)。
     {
       key: 'client',
@@ -171,15 +176,23 @@ const ConfigPage: React.FC = () => {
       children: <ClientConfig />,
       allowed: hasPermission('system:client:list'),
     },
-  ];
-  const currentTab = tabItems.some((item) => item.key === activeTab)
-    ? activeTab
-    : (tabItems.find((item) => item.key === searchParams.get('tab'))?.key ??
-      tabItems[0]?.key);
+  ].filter((item) => item.allowed);
+  const currentTab =
+    tabItems.find((item) => item.key === searchParams.get('tab'))?.key ??
+    tabItems[0]?.key;
+  const selectTab = (key: string) => {
+    const next = new URLSearchParams(searchParams);
+    next.set('tab', key);
+    setSearchParams(next, { replace: true });
+  };
 
   return (
     <PageContainer>
-      <Tabs activeKey={currentTab} onChange={setActiveTab} items={tabItems} />
+      {currentTab ? (
+        <Tabs activeKey={currentTab} onChange={selectTab} items={tabItems} />
+      ) : (
+        <Empty description="暂无可访问的配置项" />
+      )}
     </PageContainer>
   );
 };

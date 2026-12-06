@@ -29,7 +29,7 @@ const storageTypeMap: Record<number, string> = {
   2: '对象存储',
 };
 
-const StoragePage: React.FC = () => {
+export const StorageManager: React.FC = () => {
   const actionRef = useRef<ActionType>(null);
   const formDialog = useDialog<StorageVo | null>();
 
@@ -46,8 +46,8 @@ const StoragePage: React.FC = () => {
       await deleteStorage(record.id);
       message.success('删除成功');
       actionRef.current?.reload();
-    } catch (error) {
-      console.error('Delete failed:', error);
+    } catch {
+      message.error('删除存储失败，请检查是否有关联文件');
     }
   };
 
@@ -56,8 +56,8 @@ const StoragePage: React.FC = () => {
       await setDefault(record.id);
       message.success('设置默认成功');
       actionRef.current?.reload();
-    } catch (error) {
-      console.error('Set default failed:', error);
+    } catch {
+      message.error('设置默认存储失败');
     }
   };
 
@@ -66,8 +66,8 @@ const StoragePage: React.FC = () => {
       await toggleStatus(record.id, checked ? 1 : 2);
       message.success('状态更新成功');
       actionRef.current?.reload();
-    } catch (error) {
-      console.error('Toggle status failed:', error);
+    } catch {
+      message.error('更新存储状态失败');
     }
   };
 
@@ -108,7 +108,7 @@ const StoragePage: React.FC = () => {
       hideInSearch: true,
     },
     {
-      title: 'Bucket',
+      title: 'Bucket / 存储路径',
       dataIndex: 'bucketName',
       width: 180,
       ellipsis: true,
@@ -126,10 +126,11 @@ const StoragePage: React.FC = () => {
       title: '状态',
       dataIndex: 'status',
       width: 100,
-      hideInSearch: true,
+      valueEnum: { 1: { text: '启用' }, 2: { text: '禁用' } },
       render: (_, record) => (
         <AccessControl permission="system:storage:updateStatus" mode="disable">
           <Switch
+            disabled={record.isDefault}
             checked={record.status === 1}
             onChange={(checked) => handleStatusChange(record, checked)}
           />
@@ -159,35 +160,38 @@ const StoragePage: React.FC = () => {
               编辑
             </Button>
           </AccessControl>
-          {!record.isDefault && (
+          {!record.isDefault && record.status === 1 && (
             <AccessControl permission="system:storage:setDefault">
               <Popconfirm
                 title="确定设为默认存储吗？"
+                description="后续文件上传将使用该存储，已有文件不会迁移。"
                 onConfirm={() => handleSetDefault(record)}
               >
                 <Button type="link" icon={<StarOutlined />}>
-                  默认
+                  设为默认
                 </Button>
               </Popconfirm>
             </AccessControl>
           )}
-          <AccessControl permission="system:storage:delete">
-            <Popconfirm
-              title="确定要删除吗？"
-              onConfirm={() => handleDelete(record)}
-            >
-              <Button type="link" danger icon={<DeleteOutlined />}>
-                删除
-              </Button>
-            </Popconfirm>
-          </AccessControl>
+          {!record.isDefault && (
+            <AccessControl permission="system:storage:delete">
+              <Popconfirm
+                title="确定要删除吗？"
+                onConfirm={() => handleDelete(record)}
+              >
+                <Button type="link" danger icon={<DeleteOutlined />}>
+                  删除
+                </Button>
+              </Popconfirm>
+            </AccessControl>
+          )}
         </Space>
       ),
     },
   ];
 
   return (
-    <PageContainer>
+    <>
       <ProTable<StorageVo>
         headerTitle="存储管理"
         actionRef={actionRef}
@@ -196,8 +200,8 @@ const StoragePage: React.FC = () => {
         scroll={{ x: getTableScrollX(columns) }}
         pagination={false}
         request={async (params) => {
-          const { name } = params as Partial<StorageQuery>;
-          const response = await queryStorages({ name });
+          const { name, type, status } = params as StorageQuery;
+          const response = await queryStorages({ name, type, status });
           // 后端 `GET /system/storage/list` 不分页
           return {
             data: response.data || [],
@@ -223,8 +227,19 @@ const StoragePage: React.FC = () => {
           />
         )}
       </DialogHost>
-    </PageContainer>
+    </>
   );
 };
 
-export default StoragePage;
+export default function StoragePage() {
+  return (
+    <PageContainer>
+      <AccessControl
+        permission="system:storage:list"
+        fallback="暂无查看存储配置的权限"
+      >
+        <StorageManager />
+      </AccessControl>
+    </PageContainer>
+  );
+}
