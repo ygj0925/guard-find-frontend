@@ -166,7 +166,8 @@ describe('表单列表页', () => {
     render(<FormListPage />);
     await screen.findByText('请假申请单');
 
-    fireEvent.click(screen.getByRole('button', { name: /版本/ }));
+    fireEvent.click(screen.getByRole('button', { name: /更多/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /版本/ }));
 
     await waitFor(() => expect(queryOaFormVersions).toHaveBeenCalledWith(5));
     expect((await screen.findAllByText('字段数')).length).toBeGreaterThan(0);

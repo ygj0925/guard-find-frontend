@@ -9,10 +9,11 @@ import {
   type ProColumns,
   ProTable,
 } from '@ant-design/pro-components';
-import { Button, message, Space } from 'antd';
+import { Button, message } from 'antd';
 import React, { useRef, useState } from 'react';
 import AccessControl from '@/components/AccessControl';
 import DialogHost, { useDialog } from '@/components/DialogHost';
+import TableActions from '@/components/TableActions';
 import {
   batchGenerate,
   downloadCode,
@@ -71,9 +72,9 @@ const GeneratorPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 180,
+      width: 208,
       render: (_, record) => (
-        <Space wrap>
+        <TableActions>
           <AccessControl permission="code:generator:config">
             <Button
               type="link"
@@ -101,7 +102,7 @@ const GeneratorPage: React.FC = () => {
               下载
             </Button>
           </AccessControl>
-        </Space>
+        </TableActions>
       ),
     },
   ];

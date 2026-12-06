@@ -168,7 +168,8 @@ describe('流程模型列表页', () => {
     render(<ProcessModelPage />);
     await screen.findByText('请假审批');
 
-    fireEvent.click(screen.getByRole('button', { name: /版本/ }));
+    fireEvent.click(screen.getByRole('button', { name: /更多/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /版本/ }));
 
     await waitFor(() => expect(queryOaProcessReleases).toHaveBeenCalledWith(9));
     expect((await screen.findAllByText('v2')).length).toBeGreaterThan(0);

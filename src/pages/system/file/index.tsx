@@ -4,7 +4,6 @@ import {
   DownloadOutlined,
   EditOutlined,
   FolderAddOutlined,
-  MoreOutlined,
   ReloadOutlined,
 } from '@ant-design/icons';
 import {
@@ -15,11 +14,11 @@ import {
   ProFormText,
   ProTable,
 } from '@ant-design/pro-components';
-import type { MenuProps } from 'antd';
-import { Button, Dropdown, message, Space, Tabs } from 'antd';
+import { Button, message, Space, Tabs } from 'antd';
 import React, { useRef } from 'react';
 import AccessControl from '@/components/AccessControl';
 import DialogHost, { useDialog } from '@/components/DialogHost';
+import TableActions from '@/components/TableActions';
 import { useAccess } from '@/hooks/useAccess';
 import {
   calcDirSize,
@@ -72,40 +71,6 @@ const FilePage: React.FC = () => {
       )}`,
       duration: 4,
     });
-  };
-
-  const rowMenu = (record: FileVo): MenuProps['items'] => {
-    const items: MenuProps['items'] = [];
-    if (record.type !== TYPE_DIR && record.url) {
-      items.push({
-        key: 'download',
-        icon: <DownloadOutlined />,
-        label: '下载',
-        onClick: () =>
-          openDownload(record.url, record.originalName || record.name),
-      });
-    }
-    if (
-      record.type === TYPE_DIR &&
-      hasAnyPermission(['system:file:calcDirSize'])
-    ) {
-      items.push({
-        key: 'size',
-        icon: <CalculatorOutlined />,
-        label: '计算大小',
-        onClick: () => handleCalcSize(record),
-      });
-    }
-    if (hasAnyPermission(['system:file:delete'])) {
-      items.push({
-        key: 'delete',
-        icon: <DeleteOutlined />,
-        label: '移入回收站',
-        danger: true,
-        onClick: () => handleDelete(record),
-      });
-    }
-    return items;
   };
 
   const columns: ProColumns<FileVo>[] = [
@@ -174,9 +139,9 @@ const FilePage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 150,
+      width: 246,
       render: (_, record) => (
-        <Space wrap size={0}>
+        <TableActions>
           <AccessControl permission="system:file:update">
             <Button
               type="link"
@@ -187,10 +152,42 @@ const FilePage: React.FC = () => {
               重命名
             </Button>
           </AccessControl>
-          <Dropdown menu={{ items: rowMenu(record) }} trigger={['click']}>
-            <Button type="link" size="small" icon={<MoreOutlined />} />
-          </Dropdown>
-        </Space>
+          {record.type !== TYPE_DIR && record.url && (
+            <Button
+              type="link"
+              size="small"
+              icon={<DownloadOutlined />}
+              onClick={() =>
+                openDownload(record.url, record.originalName || record.name)
+              }
+            >
+              下载
+            </Button>
+          )}
+          {record.type === TYPE_DIR && (
+            <AccessControl permission="system:file:calcDirSize">
+              <Button
+                type="link"
+                size="small"
+                icon={<CalculatorOutlined />}
+                onClick={() => handleCalcSize(record)}
+              >
+                计算大小
+              </Button>
+            </AccessControl>
+          )}
+          <AccessControl permission="system:file:delete">
+            <Button
+              type="link"
+              size="small"
+              danger
+              icon={<DeleteOutlined />}
+              onClick={() => handleDelete(record)}
+            >
+              移入回收站
+            </Button>
+          </AccessControl>
+        </TableActions>
       ),
     },
   ];

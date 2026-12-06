@@ -203,11 +203,12 @@ test.each([true, false])(
     expect(screen.getByText('¥200/天')).toBeTruthy();
     expect(screen.getByRole('button', { name: '首页运营' })).toBeTruthy();
     if (recommended) expect(screen.getByText('推荐')).toBeTruthy();
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: recommended ? '取消推荐' : '设为推荐',
-      }),
-    );
+    expect(screen.getByRole('button', { name: '详情' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '编辑' })).toBeTruthy();
+    const name = recommended ? '取消推荐' : '设为推荐';
+    expect(screen.queryByRole('button', { name })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /更多/ }));
+    fireEvent.click(await screen.findByRole('button', { name }));
     await waitFor(() =>
       expect(updatePropertyRecommended).toHaveBeenCalledWith(
         record.id,
@@ -228,13 +229,31 @@ test('recommendation fails with feedback, prevents duplicate clicks and does not
   );
   const error = jest.spyOn(message, 'error');
   render(<PropertyPage />);
-  const button = screen.getByRole('button', { name: '取消推荐' });
+  fireEvent.click(screen.getByRole('button', { name: /更多/ }));
+  const button = await screen.findByRole('button', { name: '取消推荐' });
   fireEvent.click(button);
   fireEvent.click(button);
   expect(updatePropertyRecommended).toHaveBeenCalledTimes(1);
   await act(async () => reject(new Error('network')));
   expect(error).toHaveBeenCalledWith('推荐设置失败，请重试');
   expect(mockReload).not.toHaveBeenCalled();
+});
+
+test('three visible actions keep the first two permitted buttons inline', async () => {
+  jest.mocked(useAccess).mockReturnValue({
+    hasPermission: (permission: string) =>
+      permission === 'system:property:status',
+    hasAnyPermission: (permissions: string[]) =>
+      permissions.includes('system:property:status'),
+    hasRole: () => false,
+  } as unknown as ReturnType<AccessHook>);
+  render(<PropertyPage />);
+  expect(screen.getByRole('button', { name: '详情' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: '取消推荐' })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: /下架/ })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: /更多/ }));
+  expect(await screen.findByRole('button', { name: /下架/ })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: '编辑' })).toBeNull();
 });
 
 test('list-only users can open home operations but cannot operate recommendation', () => {
@@ -247,5 +266,6 @@ test('list-only users can open home operations but cannot operate recommendation
   } as unknown as ReturnType<AccessHook>);
   render(<PropertyPage />);
   expect(screen.getByRole('button', { name: '首页运营' })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: /更多/ })).toBeNull();
   expect(screen.queryByRole('button', { name: '取消推荐' })).toBeNull();
 });

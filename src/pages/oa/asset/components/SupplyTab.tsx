@@ -15,6 +15,7 @@ import {
 } from 'antd';
 import React, { useEffect, useRef, useState } from 'react';
 import AccessControl from '@/components/AccessControl';
+import TableActions from '@/components/TableActions';
 import {
   createOaSupplyItem,
   type OaSupplyItemVo,
@@ -236,9 +237,10 @@ const SupplyTab: React.FC = () => {
             title: '操作',
             key: 'action',
             fixed: 'right',
-            width: 240,
+            className: 'table-action-column',
+            width: 190,
             render: (_, item) => (
-              <Space size={0} wrap>
+              <TableActions>
                 <Button type="link" onClick={() => void openLedger(item)}>
                   台账
                 </Button>
@@ -261,7 +263,7 @@ const SupplyTab: React.FC = () => {
                     编辑
                   </Button>
                 </AccessControl>
-              </Space>
+              </TableActions>
             ),
           },
         ]}

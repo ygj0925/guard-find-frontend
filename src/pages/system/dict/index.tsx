@@ -11,10 +11,11 @@ import {
   ProTable,
 } from '@ant-design/pro-components';
 import { useIntl } from '@umijs/max';
-import { Button, message, Popconfirm, Space, Tag } from 'antd';
+import { Button, message, Popconfirm, Tag } from 'antd';
 import React, { useRef } from 'react';
 import AccessControl from '@/components/AccessControl';
 import DialogHost, { useDialog } from '@/components/DialogHost';
+import TableActions from '@/components/TableActions';
 import type { SysDictQo, SysDictVo } from '@/services/web/system';
 import { dict } from '@/services/web/system';
 import { getTableScrollX } from '@/utils/tableLayout';
@@ -72,9 +73,9 @@ const DictPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 180,
+      width: 236,
       render: (_, record) => (
-        <Space wrap>
+        <TableActions>
           <AccessControl permission="system:dict:update">
             <Button
               type="link"
@@ -109,7 +110,7 @@ const DictPage: React.FC = () => {
           <Button type="link" onClick={() => handleOpenDictItem(record)}>
             {intl.formatMessage({ id: 'system.dict.items' })}
           </Button>
-        </Space>
+        </TableActions>
       ),
     },
   ];

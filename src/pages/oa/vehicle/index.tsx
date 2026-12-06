@@ -31,6 +31,7 @@ import {
 import dayjs, { type Dayjs } from 'dayjs';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import AccessControl from '@/components/AccessControl';
+import TableActions from '@/components/TableActions';
 import { useAccess } from '@/hooks/useAccess';
 import {
   cancelOaVehicleRequest,
@@ -929,49 +930,52 @@ const DispatchTab: React.FC = () => {
       title: '操作',
       valueType: 'option',
       fixed: 'right',
+      className: 'table-action-column',
       width: 190,
-      render: (_, record) => [
-        <Button key="view" type="link" onClick={() => setViewing(record)}>
-          详情
-        </Button>,
-        canDispatch && record.status === 'PENDING_DISPATCH' ? (
-          <Button
-            key="dispatch"
-            type="link"
-            onClick={() => void open('dispatch', record)}
-          >
-            派车
+      render: (_, record) => (
+        <TableActions>
+          <Button key="view" type="link" onClick={() => setViewing(record)}>
+            详情
           </Button>
-        ) : null,
-        canDispatch && record.status === 'DISPATCHED' ? (
-          <Button
-            key="depart"
-            type="link"
-            onClick={() => void open('depart', record)}
-          >
-            出车
-          </Button>
-        ) : null,
-        canDispatch && record.status === 'IN_USE' ? (
-          <Button
-            key="return"
-            type="link"
-            onClick={() => void open('return', record)}
-          >
-            归还
-          </Button>
-        ) : null,
-        canDispatch && vehicleCancellable(record.status) ? (
-          <Button
-            key="cancel"
-            type="link"
-            danger
-            onClick={() => void open('cancel', record)}
-          >
-            取消
-          </Button>
-        ) : null,
-      ],
+          {canDispatch && record.status === 'PENDING_DISPATCH' ? (
+            <Button
+              key="dispatch"
+              type="link"
+              onClick={() => void open('dispatch', record)}
+            >
+              派车
+            </Button>
+          ) : null}
+          {canDispatch && record.status === 'DISPATCHED' ? (
+            <Button
+              key="depart"
+              type="link"
+              onClick={() => void open('depart', record)}
+            >
+              出车
+            </Button>
+          ) : null}
+          {canDispatch && record.status === 'IN_USE' ? (
+            <Button
+              key="return"
+              type="link"
+              onClick={() => void open('return', record)}
+            >
+              归还
+            </Button>
+          ) : null}
+          {canDispatch && vehicleCancellable(record.status) ? (
+            <Button
+              key="cancel"
+              type="link"
+              danger
+              onClick={() => void open('cancel', record)}
+            >
+              取消
+            </Button>
+          ) : null}
+        </TableActions>
+      ),
     },
   ];
 

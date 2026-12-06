@@ -14,6 +14,7 @@ import { Button, message, Popconfirm, Space, Tag } from 'antd';
 import React, { lazy, Suspense, useRef, useState } from 'react';
 import AccessControl from '@/components/AccessControl';
 import DialogHost, { useDialog } from '@/components/DialogHost';
+import TableActions from '@/components/TableActions';
 import {
   deleteProperty,
   type PropertyVo,
@@ -188,7 +189,7 @@ const PropertyPage: React.FC = () => {
       className: 'table-action-column',
       width: 220,
       render: (_, record) => (
-        <Space wrap>
+        <TableActions>
           <Button type="link" onClick={() => details.open(record)}>
             详情
           </Button>
@@ -251,7 +252,7 @@ const PropertyPage: React.FC = () => {
               </Button>
             </Popconfirm>
           </AccessControl>
-        </Space>
+        </TableActions>
       ),
     },
   ];

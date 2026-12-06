@@ -25,13 +25,13 @@ import {
   Modal,
   message,
   Popconfirm,
-  Space,
   Table,
   Tag,
   Typography,
 } from 'antd';
 import React, { useRef, useState } from 'react';
 import AccessControl from '@/components/AccessControl';
+import TableActions from '@/components/TableActions';
 import {
   createOaForm,
   disableOaForm,
@@ -208,9 +208,9 @@ const FormListPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 280,
+      width: 230,
       render: (_, record) => (
-        <Space wrap>
+        <TableActions>
           <Button
             type="link"
             icon={<EditOutlined />}
@@ -250,7 +250,7 @@ const FormListPage: React.FC = () => {
               </Popconfirm>
             </AccessControl>
           ) : null}
-        </Space>
+        </TableActions>
       ),
     },
   ];

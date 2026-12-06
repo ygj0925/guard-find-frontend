@@ -25,13 +25,13 @@ import {
   message,
   Popconfirm,
   Select,
-  Space,
   Table,
   Tag,
   Typography,
 } from 'antd';
 import React, { useRef, useState } from 'react';
 import AccessControl from '@/components/AccessControl';
+import TableActions from '@/components/TableActions';
 import {
   createOaProcessModel,
   disableOaProcessModel,
@@ -301,9 +301,9 @@ const ProcessModelPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 280,
+      width: 230,
       render: (_, record) => (
-        <Space wrap>
+        <TableActions>
           <Button
             type="link"
             icon={<EditOutlined />}
@@ -343,7 +343,7 @@ const ProcessModelPage: React.FC = () => {
               </Popconfirm>
             </AccessControl>
           ) : null}
-        </Space>
+        </TableActions>
       ),
     },
   ];

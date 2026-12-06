@@ -2,7 +2,7 @@ import { Tooltip } from 'antd';
 import React from 'react';
 import { useAccess } from '@/hooks/useAccess';
 
-interface AccessControlProps {
+export interface AccessControlProps {
   /** 需要的权限码，任一命中即可；留空表示仅需登录（与后端"本人数据接口"一致） */
   permission?: string | string[];
   /** 需要的角色编码，任一命中即可 */
@@ -21,16 +21,17 @@ interface AccessControlProps {
 const toArray = (value?: string | string[]) =>
   value === undefined ? [] : Array.isArray(value) ? value : [value];
 
-const AccessControl: React.FC<AccessControlProps> = ({
-  permission,
-  role,
-  mode = 'hide',
-  disabledTip = '没有该操作权限',
-  children,
-  fallback = null,
-}) => {
-  const { hasAnyPermission, hasRole } = useAccess();
-
+export function resolveAccessContent(
+  {
+    permission,
+    role,
+    mode = 'hide',
+    disabledTip = '没有该操作权限',
+    children,
+    fallback = null,
+  }: AccessControlProps,
+  { hasAnyPermission, hasRole }: ReturnType<typeof useAccess>,
+) {
   const permissions = toArray(permission);
   const roles = toArray(role);
 
@@ -38,8 +39,8 @@ const AccessControl: React.FC<AccessControlProps> = ({
     (permissions.length === 0 || hasAnyPermission(permissions)) &&
     (roles.length === 0 || roles.some((r) => hasRole(r)));
 
-  if (allowed) return <>{children}</>;
-  if (mode === 'hide') return <>{fallback}</>;
+  if (allowed) return children;
+  if (mode === 'hide') return fallback;
 
   return (
     <Tooltip title={disabledTip}>
@@ -50,6 +51,10 @@ const AccessControl: React.FC<AccessControlProps> = ({
       </span>
     </Tooltip>
   );
-};
+}
+
+const AccessControl: React.FC<AccessControlProps> = (props) => (
+  <>{resolveAccessContent(props, useAccess())}</>
+);
 
 export default AccessControl;

@@ -10,10 +10,11 @@ import {
   type ProColumns,
   ProTable,
 } from '@ant-design/pro-components';
-import { Button, message, Popconfirm, Space, Switch, Tag } from 'antd';
+import { Button, message, Popconfirm, Switch, Tag } from 'antd';
 import React, { useRef } from 'react';
 import AccessControl from '@/components/AccessControl';
 import DialogHost, { useDialog } from '@/components/DialogHost';
+import TableActions from '@/components/TableActions';
 import {
   deleteStorage,
   queryStorages,
@@ -148,9 +149,9 @@ export const StorageManager: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 180,
+      width: 236,
       render: (_, record) => (
-        <Space wrap>
+        <TableActions>
           <AccessControl permission="system:storage:update">
             <Button
               type="link"
@@ -185,7 +186,7 @@ export const StorageManager: React.FC = () => {
               </Popconfirm>
             </AccessControl>
           )}
-        </Space>
+        </TableActions>
       ),
     },
   ];

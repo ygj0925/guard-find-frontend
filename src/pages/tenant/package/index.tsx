@@ -10,10 +10,11 @@ import {
   type ProColumns,
   ProTable,
 } from '@ant-design/pro-components';
-import { Button, message, Popconfirm, Space, Tag } from 'antd';
+import { Button, message, Popconfirm, Tag } from 'antd';
 import React, { useRef } from 'react';
 import AccessControl from '@/components/AccessControl';
 import DialogHost, { useDialog } from '@/components/DialogHost';
+import TableActions from '@/components/TableActions';
 import { deletePackage, queryPackages } from '@/services/web/tenant/package';
 import type { TenantPackageVo } from '@/services/web/tenant/typings';
 import { getTableScrollX } from '@/utils/tableLayout';
@@ -65,9 +66,9 @@ const PackagePage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 180,
+      width: 236,
       render: (_, record) => (
-        <Space wrap>
+        <TableActions>
           <AccessControl permission="tenant:package:update">
             <Button
               type="link"
@@ -96,7 +97,7 @@ const PackagePage: React.FC = () => {
               </Button>
             </Popconfirm>
           </AccessControl>
-        </Space>
+        </TableActions>
       ),
     },
   ];

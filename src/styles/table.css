@@ -42,3 +42,20 @@
 .table-action-column .ant-btn-link {
   padding-inline: 4px;
 }
+
+.table-actions .ant-btn-link {
+  gap: 4px;
+  padding-inline: 2px;
+}
+
+.table-actions-menu .ant-dropdown-menu .ant-dropdown-menu-item {
+  padding: 0;
+}
+
+.table-actions-menu .ant-dropdown-menu-title-content .ant-btn {
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 104px;
+  height: 34px;
+  padding-inline: 12px;
+}

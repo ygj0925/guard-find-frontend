@@ -15,11 +15,12 @@ import {
   ProTable,
 } from '@ant-design/pro-components';
 import { useIntl, useModel } from '@umijs/max';
-import { Avatar, Button, message, Popconfirm, Space, Switch } from 'antd';
+import { Avatar, Button, message, Popconfirm, Switch } from 'antd';
 import React, { useCallback, useRef, useState } from 'react';
 import AccessControl from '@/components/AccessControl';
 import DialogHost, { useDialog } from '@/components/DialogHost';
 import OrganizationTree from '@/components/OrganizationTree';
+import TableActions from '@/components/TableActions';
 import type { SysUserVo } from '@/services/web/system';
 import { user } from '@/services/web/system';
 import { getTableScrollX } from '@/utils/tableLayout';
@@ -120,9 +121,9 @@ const UserPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 180,
+      width: 208,
       render: (_, record) => (
-        <Space wrap>
+        <TableActions>
           <AccessControl permission="system:user:update">
             <Button
               type="link"
@@ -160,7 +161,7 @@ const UserPage: React.FC = () => {
               </Button>
             </Popconfirm>
           </AccessControl>
-        </Space>
+        </TableActions>
       ),
     },
   ];
