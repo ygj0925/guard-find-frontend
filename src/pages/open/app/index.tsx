@@ -19,7 +19,7 @@ import TableActions from '@/components/TableActions';
 import { deleteApp, exportApps, queryApps } from '@/services/web/open/app';
 import type { AppVo } from '@/services/web/open/typings';
 import { saveBlob } from '@/utils/download';
-import { getTableScrollX } from '@/utils/tableLayout';
+import { actionColumnWidth, getTableScrollX } from '@/utils/tableLayout';
 import AppForm from './components/AppForm';
 import SecretModal from './components/SecretModal';
 
@@ -74,7 +74,7 @@ const AppPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 236,
+      width: actionColumnWidth.longLabels,
       render: (_, record) => (
         <TableActions>
           <AccessControl permission="open:app:update">

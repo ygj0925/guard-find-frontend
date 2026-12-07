@@ -21,7 +21,7 @@ import {
   setDefaultSms,
 } from '@/services/web/sms/config';
 import type { SmsConfigVo } from '@/services/web/sms/typings';
-import { getTableScrollX } from '@/utils/tableLayout';
+import { actionColumnWidth, getTableScrollX } from '@/utils/tableLayout';
 import SmsConfigForm from './components/SmsConfigForm';
 
 const SmsConfigPage: React.FC = () => {
@@ -113,7 +113,7 @@ const SmsConfigPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 208,
+      width: actionColumnWidth.longLabels,
       render: (_, record) => (
         <TableActions>
           <AccessControl permission="system:smsConfig:update">

@@ -45,6 +45,7 @@ import {
   queryOaProcessReleases,
 } from '@/services/web/guardfind/oa';
 import { defaultOaBpmnXml } from '@/utils/oaBpmn';
+import { actionColumnWidth } from '@/utils/tableLayout';
 import OaLaunchScopeEditor from './components/OaLaunchScopeEditor';
 
 const STATUS_META: Record<string, { text: string; color: string }> = {
@@ -301,7 +302,7 @@ const ProcessModelPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 230,
+      width: actionColumnWidth.icons,
       render: (_, record) => (
         <TableActions>
           <Button

@@ -15,18 +15,20 @@ import { Button, message, Popconfirm, Tag } from 'antd';
 import React, { useRef } from 'react';
 import AccessControl from '@/components/AccessControl';
 import DialogHost, { useDialog } from '@/components/DialogHost';
+import { useDictStore } from '@/components/Dict/DictProvider';
 import TableActions from '@/components/TableActions';
 import type { SysDictQo, SysDictVo } from '@/services/web/system';
 import { dict } from '@/services/web/system';
-import { getTableScrollX } from '@/utils/tableLayout';
+import { actionColumnWidth, getTableScrollX } from '@/utils/tableLayout';
 import DictForm from './components/DictForm';
 import DictItemModal from './components/DictItemModal';
 
 const DictPage: React.FC = () => {
   const actionRef = useRef<ActionType>(null);
   const intl = useIntl();
+  const store = useDictStore();
   const formDialog = useDialog<SysDictVo | null>();
-  const itemsDialog = useDialog<number>();
+  const itemsDialog = useDialog<SysDictVo>();
 
   const columns: ProColumns<SysDictVo>[] = [
     {
@@ -73,7 +75,7 @@ const DictPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 236,
+      width: actionColumnWidth.longLabels,
       render: (_, record) => (
         <TableActions>
           <AccessControl permission="system:dict:update">
@@ -126,6 +128,7 @@ const DictPage: React.FC = () => {
   const handleDelete = async (record: SysDictVo) => {
     try {
       await dict.del(record.id);
+      if (store.getDictData(record.code)) void store.refreshDict([record.code]);
       message.success(intl.formatMessage({ id: 'common.delete.success' }));
       actionRef.current?.reload();
     } catch (error) {
@@ -137,6 +140,7 @@ const DictPage: React.FC = () => {
   const handleClearCache = async (record: SysDictVo) => {
     try {
       await dict.clearCache(record.code);
+      await store.refreshDict([record.code]);
       message.success('缓存已清理');
     } catch (error) {
       console.error('Clear cache failed:', error);
@@ -144,7 +148,7 @@ const DictPage: React.FC = () => {
   };
 
   const handleOpenDictItem = (record: SysDictVo) => {
-    itemsDialog.open(record.id);
+    itemsDialog.open(record);
   };
 
   const handleFormSuccess = () => {
@@ -194,7 +198,8 @@ const DictPage: React.FC = () => {
         {({ visible, data }) => (
           <DictItemModal
             visible={visible}
-            dictId={data}
+            dictId={data.id}
+            dictCode={data.code}
             onCancel={() => itemsDialog.close()}
           />
         )}

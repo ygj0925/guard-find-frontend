@@ -18,7 +18,7 @@ import DialogHost, { useDialog } from '@/components/DialogHost';
 import TableActions from '@/components/TableActions';
 import type { SysOrganizationVo } from '@/services/web/system';
 import { organization } from '@/services/web/system';
-import { getTableScrollX } from '@/utils/tableLayout';
+import { actionColumnWidth, getTableScrollX } from '@/utils/tableLayout';
 import OrgForm from './components/OrgForm';
 
 const OrganizationPage: React.FC = () => {
@@ -73,7 +73,7 @@ const OrganizationPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 236,
+      width: actionColumnWidth.longLabels,
       render: (_, record) => (
         <TableActions>
           <AccessControl permission="system:dept:create">

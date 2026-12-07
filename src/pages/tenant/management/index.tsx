@@ -17,7 +17,7 @@ import DialogHost, { useDialog } from '@/components/DialogHost';
 import TableActions from '@/components/TableActions';
 import { deleteTenant, queryTenants } from '@/services/web/tenant/management';
 import type { TenantVo } from '@/services/web/tenant/typings';
-import { getTableScrollX } from '@/utils/tableLayout';
+import { actionColumnWidth, getTableScrollX } from '@/utils/tableLayout';
 import ResetPassword from './components/ResetPassword';
 import TenantForm from './components/TenantForm';
 
@@ -88,7 +88,7 @@ const TenantPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 236,
+      width: actionColumnWidth.longLabels,
       render: (_, record) => (
         <TableActions>
           <AccessControl permission="tenant:management:update">

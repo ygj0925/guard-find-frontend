@@ -20,7 +20,7 @@ import DialogHost, { useDialog } from '@/components/DialogHost';
 import TableActions from '@/components/TableActions';
 import { announcement } from '@/services/web/notify';
 import type { AnnouncementVo } from '@/services/web/notify/typings';
-import { getTableScrollX } from '@/utils/tableLayout';
+import { actionColumnWidth, getTableScrollX } from '@/utils/tableLayout';
 import AnnouncementForm from './components/AnnouncementForm';
 import AnnouncementPreview from './components/AnnouncementPreview';
 
@@ -79,7 +79,7 @@ const AnnouncementPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 208,
+      width: actionColumnWidth.icons,
       render: (_, record) => (
         <TableActions>
           {record.status === 1 && (

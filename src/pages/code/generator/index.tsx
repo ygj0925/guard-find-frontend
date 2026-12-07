@@ -21,7 +21,7 @@ import {
 } from '@/services/web/code/generator';
 import type { GeneratorTableVo } from '@/services/web/code/typings';
 import { saveBlob } from '@/utils/download';
-import { getTableScrollX } from '@/utils/tableLayout';
+import { actionColumnWidth, getTableScrollX } from '@/utils/tableLayout';
 import CodePreview from './components/CodePreview';
 import FieldConfig from './components/FieldConfig';
 import TableConfig from './components/TableConfig';
@@ -72,7 +72,7 @@ const GeneratorPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 208,
+      width: actionColumnWidth.icons,
       render: (_, record) => (
         <TableActions>
           <AccessControl permission="code:generator:config">

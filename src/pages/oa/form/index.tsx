@@ -41,6 +41,7 @@ import {
   queryOaForms,
   queryOaFormVersions,
 } from '@/services/web/guardfind/oa';
+import { actionColumnWidth } from '@/utils/tableLayout';
 
 const STATUS_META: Record<string, { text: string; color: string }> = {
   DRAFT: { text: '草稿', color: 'default' },
@@ -208,7 +209,7 @@ const FormListPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 230,
+      width: actionColumnWidth.icons,
       render: (_, record) => (
         <TableActions>
           <Button

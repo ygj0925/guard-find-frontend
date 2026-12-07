@@ -23,7 +23,7 @@ import OrganizationTree from '@/components/OrganizationTree';
 import TableActions from '@/components/TableActions';
 import type { SysUserVo } from '@/services/web/system';
 import { user } from '@/services/web/system';
-import { getTableScrollX } from '@/utils/tableLayout';
+import { actionColumnWidth, getTableScrollX } from '@/utils/tableLayout';
 import Grant from './components/Grant';
 import ImportModal from './components/ImportModal';
 import Pass from './components/Pass';
@@ -121,7 +121,7 @@ const UserPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 208,
+      width: actionColumnWidth.icons,
       render: (_, record) => (
         <TableActions>
           <AccessControl permission="system:user:update">

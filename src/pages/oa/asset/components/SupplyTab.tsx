@@ -32,6 +32,7 @@ import {
   SUPPLY_STATUS_META,
 } from '@/utils/oaAsset';
 import { newRequestId } from '@/utils/oaTravel';
+import { actionColumnWidth } from '@/utils/tableLayout';
 import { metaTag } from '../../purchase/components/PurchaseDetail';
 
 function errorText(error: unknown) {
@@ -238,7 +239,7 @@ const SupplyTab: React.FC = () => {
             key: 'action',
             fixed: 'right',
             className: 'table-action-column',
-            width: 190,
+            width: actionColumnWidth.text,
             render: (_, item) => (
               <TableActions>
                 <Button type="link" onClick={() => void openLedger(item)}>

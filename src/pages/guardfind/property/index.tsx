@@ -23,6 +23,7 @@ import {
   updatePropertyRecommended,
   updatePropertyStatus,
 } from '@/services/web/guardfind/property';
+import { actionColumnWidth, getTableScrollX } from '@/utils/tableLayout';
 import { formatPropertyPrice } from './propertyPricing';
 import ReceptionModal from './ReceptionModal';
 
@@ -96,7 +97,13 @@ const PropertyPage: React.FC = () => {
         </Button>
       ),
     },
-    { title: 'ID', dataIndex: 'id', width: 80, hideInSearch: true },
+    {
+      title: 'ID',
+      dataIndex: 'id',
+      width: 104,
+      ellipsis: true,
+      hideInSearch: true,
+    },
     {
       title: '标题',
       dataIndex: 'title',
@@ -187,7 +194,7 @@ const PropertyPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 220,
+      width: actionColumnWidth.text,
       render: (_, record) => (
         <TableActions>
           <Button type="link" onClick={() => details.open(record)}>
@@ -271,7 +278,7 @@ const PropertyPage: React.FC = () => {
         actionRef={actionRef}
         rowKey="id"
         columns={columns}
-        scroll={{ x: 1400 }}
+        scroll={{ x: getTableScrollX(columns) }}
         request={async (params) => {
           const { current, pageSize, ...rest } = params;
           const response = await queryPropertyPage({

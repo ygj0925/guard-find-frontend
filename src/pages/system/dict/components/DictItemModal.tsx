@@ -9,6 +9,7 @@ import { Button, Modal, message, Popconfirm, Space, Tag } from 'antd';
 import React, { useRef } from 'react';
 import AccessControl from '@/components/AccessControl';
 import DialogHost, { useDialog } from '@/components/DialogHost';
+import { useDictStore } from '@/components/Dict/DictProvider';
 import type { SysDictItemVo } from '@/services/web/system';
 import { dictItem } from '@/services/web/system';
 import { getTableScrollX } from '@/utils/tableLayout';
@@ -17,16 +18,19 @@ import DictItemForm from './DictItemForm';
 interface DictItemModalProps {
   visible: boolean;
   dictId: number;
+  dictCode: string;
   onCancel: () => void;
 }
 
 const DictItemModal: React.FC<DictItemModalProps> = ({
   visible,
   dictId,
+  dictCode,
   onCancel,
 }) => {
   const actionRef = useRef<ActionType>(null);
   const intl = useIntl();
+  const store = useDictStore();
   const formDialog = useDialog<SysDictItemVo | null>();
 
   const columns: ProColumns<SysDictItemVo>[] = [
@@ -112,11 +116,16 @@ const DictItemModal: React.FC<DictItemModalProps> = ({
     formDialog.open(record);
   };
 
+  const reloadItems = () => {
+    actionRef.current?.reload();
+    if (store.getDictData(dictCode)) void store.refreshDict([dictCode]);
+  };
+
   const handleDelete = async (record: SysDictItemVo) => {
     try {
       await dictItem.del(record.id);
       message.success(intl.formatMessage({ id: 'common.delete.success' }));
-      actionRef.current?.reload();
+      reloadItems();
     } catch (error) {
       console.error('Delete failed:', error);
     }
@@ -124,7 +133,7 @@ const DictItemModal: React.FC<DictItemModalProps> = ({
 
   const handleFormSuccess = () => {
     formDialog.close();
-    actionRef.current?.reload();
+    reloadItems();
   };
 
   return (

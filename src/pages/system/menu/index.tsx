@@ -19,7 +19,7 @@ import Icon from '@/components/Icon/Icon';
 import TableActions from '@/components/TableActions';
 import type { SysMenuVo } from '@/services/web/system';
 import { menu } from '@/services/web/system';
-import { getTableScrollX } from '@/utils/tableLayout';
+import { actionColumnWidth, getTableScrollX } from '@/utils/tableLayout';
 import MenuForm from './components/MenuForm';
 
 const MenuPage: React.FC = () => {
@@ -115,7 +115,7 @@ const MenuPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 236,
+      width: actionColumnWidth.longLabels,
       render: (_, record) => (
         <TableActions>
           {record.type !== 3 && (

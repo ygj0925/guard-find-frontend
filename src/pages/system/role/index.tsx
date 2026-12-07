@@ -19,7 +19,7 @@ import DialogHost, { useDialog } from '@/components/DialogHost';
 import TableActions from '@/components/TableActions';
 import type { SysRoleQo, SysRoleVo } from '@/services/web/system';
 import { role } from '@/services/web/system';
-import { getTableScrollX } from '@/utils/tableLayout';
+import { actionColumnWidth, getTableScrollX } from '@/utils/tableLayout';
 import MenuGrant from './components/MenuGrant';
 import RoleForm from './components/RoleForm';
 import UserBind from './components/UserBind';
@@ -75,7 +75,7 @@ const RolePage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 236,
+      width: actionColumnWidth.longLabels,
       render: (_, record) => (
         <TableActions>
           <AccessControl permission="system:role:update">

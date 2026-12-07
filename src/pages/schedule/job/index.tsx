@@ -23,7 +23,7 @@ import {
   triggerJob,
 } from '@/services/web/schedule/job';
 import type { JobVo } from '@/services/web/schedule/typings';
-import { getTableScrollX } from '@/utils/tableLayout';
+import { actionColumnWidth, getTableScrollX } from '@/utils/tableLayout';
 import JobForm from './components/JobForm';
 
 const JobPage: React.FC = () => {
@@ -124,7 +124,7 @@ const JobPage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 236,
+      width: actionColumnWidth.icons,
       render: (_, record) => (
         <TableActions>
           <AccessControl permission="schedule:job:update">

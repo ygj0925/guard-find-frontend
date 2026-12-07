@@ -17,7 +17,7 @@ import DialogHost, { useDialog } from '@/components/DialogHost';
 import TableActions from '@/components/TableActions';
 import { deletePackage, queryPackages } from '@/services/web/tenant/package';
 import type { TenantPackageVo } from '@/services/web/tenant/typings';
-import { getTableScrollX } from '@/utils/tableLayout';
+import { actionColumnWidth, getTableScrollX } from '@/utils/tableLayout';
 import MenuAssign from './components/MenuAssign';
 import PackageForm from './components/PackageForm';
 
@@ -66,7 +66,7 @@ const PackagePage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 236,
+      width: actionColumnWidth.longLabels,
       render: (_, record) => (
         <TableActions>
           <AccessControl permission="tenant:package:update">

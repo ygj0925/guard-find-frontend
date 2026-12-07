@@ -8,7 +8,7 @@ import {
   Modal,
   Space,
 } from 'antd';
-import { useEffect, useRef, useState } from 'react';
+import { type PropsWithChildren, useEffect, useRef, useState } from 'react';
 import {
   queryRegionSource,
   queryRegions,
@@ -29,9 +29,12 @@ function pathFor(tree: Region[], code: string): number[] | undefined {
   }
   return undefined;
 }
-export default function LocationFields() {
+export default function LocationFields({ children }: PropsWithChildren) {
   const form = Form.useFormInstance();
   const code = Form.useWatch('regionCode', form);
+  const city = Form.useWatch('city', form);
+  const district = Form.useWatch('district', form);
+  const currentRegion = [city, district].filter(Boolean).join(' / ');
   const [tree, setTree] = useState<Region[]>([]);
   const [version, setVersion] = useState('');
   const [failed, setFailed] = useState(false);
@@ -42,12 +45,16 @@ export default function LocationFields() {
   useEffect(() => {
     let active = true;
     setFailed(false);
-    Promise.all([queryRegions(), queryRegionSource()])
-      .then(([regions, source]) => {
-        if (active) {
-          setTree(options(regions.data));
-          setVersion(source.data.version);
-        }
+    queryRegionSource()
+      .then((source) => {
+        if (active) setVersion(source.data.version);
+      })
+      .catch(() => {
+        if (active) setVersion('');
+      });
+    queryRegions()
+      .then((regions) => {
+        if (active) setTree(options(regions.data));
       })
       .catch(() => {
         if (active) setFailed(true);
@@ -84,30 +91,44 @@ export default function LocationFields() {
     window.addEventListener('message', receive);
     return () => window.removeEventListener('message', receive);
   }, [picker, form]);
+  const regionPath = code ? pathFor(tree, String(code)) : undefined;
+  const clearRegion = () =>
+    form.setFieldsValue({ regionCode: null, city: null, district: null });
   return (
     <>
       <Form.Item name="regionCode" hidden>
         <Input />
       </Form.Item>
       <Form.Item
-        label="官方行政区划"
+        label="城市与区域"
+        htmlFor="property-region"
         extra={
-          version
-            ? `民政部 ${version} 版；历史文字地址保留，重新选择后采用官方名称。`
-            : '请选择省、市、区县'
+          !regionPath && currentRegion ? (
+            <>
+              原地址为 {currentRegion}，重新选择后更新。
+              <Button type="link" size="small" onClick={clearRegion}>
+                清除原区域
+              </Button>
+            </>
+          ) : version ? (
+            `民政部 ${version} 版，自动匹配小程序的城市和区域筛选。`
+          ) : (
+            '请选择省、市、区县'
+          )
         }
       >
         <Cascader
+          id="property-region"
           options={tree}
           fieldNames={{ label: 'name', value: 'code', children: 'children' }}
           showSearch
           allowClear
           placeholder="搜索或选择省 / 市 / 区县"
-          value={code ? pathFor(tree, code) : undefined}
-          onChange={(path, nodes) => {
+          value={regionPath ?? []}
+          onChange={(_path, nodes) => {
             const last = nodes?.[nodes.length - 1];
             if (!last) {
-              form.setFieldValue('regionCode', null);
+              clearRegion();
               return;
             }
             const province = nodes[0];
@@ -136,6 +157,7 @@ export default function LocationFields() {
           />
         )}
       </Form.Item>
+      {children}
       <Alert
         type="info"
         showIcon

@@ -29,7 +29,7 @@ import {
 } from '@/services/web/file';
 import type { FileQuery, FileReq, FileVo } from '@/services/web/file/typings';
 import { formatFileSize } from '@/utils/format';
-import { getTableScrollX } from '@/utils/tableLayout';
+import { actionColumnWidth, getTableScrollX } from '@/utils/tableLayout';
 import FileUpload from './components/FileUpload';
 import RecycleBin from './components/RecycleBin';
 import StorageStats from './components/StorageStats';
@@ -139,7 +139,7 @@ const FilePage: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 246,
+      width: actionColumnWidth.icons,
       render: (_, record) => (
         <TableActions>
           <AccessControl permission="system:file:update">

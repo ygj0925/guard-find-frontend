@@ -1,0 +1,56 @@
+/* The dialog and tabs stay in view. Only the active field group can scroll. */
+.property-editor-modal .ant-modal-content {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+}
+.property-editor-modal .ant-modal-body,
+.property-editor,
+.property-editor > form,
+.property-editor .ant-tabs,
+.property-editor .ant-tabs-content-holder {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.property-editor .ant-tabs-content-holder {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.property-editor-modal .ant-modal-header,
+.property-editor-modal .ant-modal-footer {
+  flex: none;
+}
+.property-editor .ant-tabs-nav {
+  margin-bottom: 0;
+}
+.property-editor-section {
+  /* Absorb the negative half-gutters of Ant rows, including focus outlines. */
+  padding: 16px 12px 0;
+}
+.property-editor-section .ant-form-item {
+  margin-bottom: 16px;
+}
+.property-editor-section .ant-row > .ant-col,
+.property-editor-section .ant-form-item-control {
+  min-width: 0;
+}
+.property-editor-section
+  .ant-select-multiple
+  .ant-select-selection-item-content {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 575px) {
+  .property-editor-modal .ant-modal-content {
+    padding: 16px;
+  }
+  .property-editor-section {
+    padding: 12px 10px 0;
+  }
+  .property-editor .ant-tabs-tab + .ant-tabs-tab {
+    margin-inline-start: 14px;
+  }
+}

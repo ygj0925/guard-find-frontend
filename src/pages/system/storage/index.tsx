@@ -22,7 +22,7 @@ import {
   toggleStatus,
 } from '@/services/web/storage';
 import type { StorageQuery, StorageVo } from '@/services/web/storage/typings';
-import { getTableScrollX } from '@/utils/tableLayout';
+import { actionColumnWidth, getTableScrollX } from '@/utils/tableLayout';
 import StorageForm from './components/StorageForm';
 
 const storageTypeMap: Record<number, string> = {
@@ -149,7 +149,7 @@ export const StorageManager: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 236,
+      width: actionColumnWidth.longLabels,
       render: (_, record) => (
         <TableActions>
           <AccessControl permission="system:storage:update">

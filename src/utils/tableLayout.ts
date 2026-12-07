@@ -1,3 +1,10 @@
+/** Room for two visible actions plus the overflow trigger, including cell padding. */
+export const actionColumnWidth = {
+  text: 152,
+  icons: 184,
+  longLabels: 208,
+} as const;
+
 type TableColumnWidth = {
   width?: number | string;
   hideInTable?: boolean;

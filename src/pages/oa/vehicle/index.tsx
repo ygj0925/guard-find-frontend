@@ -69,6 +69,7 @@ import {
   vehicleCancellable,
 } from '@/utils/oaResource';
 import { newRequestId, statusValueEnum } from '@/utils/oaTravel';
+import { actionColumnWidth } from '@/utils/tableLayout';
 import { OaEmployeeSelect } from '../components/OaStaffSelects';
 import { metaTag } from '../purchase/components/PurchaseDetail';
 import { VehicleRequestDetail } from './components/VehicleRequestDetail';
@@ -931,7 +932,7 @@ const DispatchTab: React.FC = () => {
       valueType: 'option',
       fixed: 'right',
       className: 'table-action-column',
-      width: 190,
+      width: actionColumnWidth.text,
       render: (_, record) => (
         <TableActions>
           <Button key="view" type="link" onClick={() => setViewing(record)}>
